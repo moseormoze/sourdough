@@ -323,6 +323,15 @@ export function StageScreen({ stage, activeBake, api }: StageScreenProps) {
             <div className="mt-3">
               <FoldDots total={stage.subSteps} current={activeBake.subStep} />
             </div>
+            {activeBake.subStep === 0 && (
+              <p className="mt-4 text-small text-ink-2 leading-relaxed">
+                {strings.bake.bulkFirstFoldWait.before}{" "}
+                <span dir="ltr" className="num">
+                  {strings.bake.bulkFirstFoldWait.duration}
+                </span>{" "}
+                {strings.bake.bulkFirstFoldWait.after}
+              </p>
+            )}
             {foldsRemaining ? (
               <div className="mt-4">
                 <Button variant="inset" size="sm" onClick={api.advanceSubStep}>

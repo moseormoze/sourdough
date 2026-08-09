@@ -1,7 +1,22 @@
 import Image from "next/image";
 import { ArrowLeft, Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { AMBIENT_GLASS } from "@/components/ui/ambient";
 import { cn } from "@/lib/cn";
+
+const ISOLATED_NUMBER = /^\d+(?:[–-]\d+)?%?$/;
+
+function renderWithIsolatedNumbers(text: string): ReactNode[] {
+  return text.split(/(\d+(?:[–-]\d+)?%?)/g).map((part, index) =>
+    ISOLATED_NUMBER.test(part) ? (
+      <span key={index} dir="ltr" className="num">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
 
 export interface ChecklistReferenceProps {
   id?: string;
@@ -87,7 +102,9 @@ export function ChecklistReference({
       {transition && (
         <div className="mt-4 flex items-start gap-2 border-t border-ink/[0.08] pt-4">
           <ArrowLeft size={17} className="mt-0.5 shrink-0 text-ink-2" aria-hidden />
-          <p className="text-body font-medium leading-relaxed text-ink">{transition}</p>
+          <p className="text-body font-medium leading-relaxed text-ink">
+            {renderWithIsolatedNumbers(transition)}
+          </p>
         </div>
       )}
     </section>

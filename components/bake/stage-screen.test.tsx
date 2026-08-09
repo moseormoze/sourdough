@@ -666,6 +666,31 @@ describe("StageScreen — redesigned composition (wave 6 shell)", () => {
 });
 
 describe("StageScreen — bulk (stage 4) sub-step flow", () => {
+  const initialFoldWait =
+    "לפני הקיפול הראשון: השאירו את הבצק מכוסה והמתינו 15–20 דקות. זמן הבאלק כבר נספר מהרגע שהשאור נכנס.";
+
+  it("shows the initial rest while no fold has been recorded", () => {
+    render(
+      <StageScreen stage={getStage(4)!} activeBake={makeBake(4, { subStep: 0 })} api={makeApi()} />
+    );
+
+    const message = screen.getByText((_, element) => element?.textContent === initialFoldWait);
+    expect(message).toBeInTheDocument();
+    const duration = within(message).getByText("15–20");
+    expect(duration).toHaveAttribute("dir", "ltr");
+    expect(duration.className).toContain("num");
+  });
+
+  it("hides the initial rest after the first recorded fold", () => {
+    render(
+      <StageScreen stage={getStage(4)!} activeBake={makeBake(4, { subStep: 1 })} api={makeApi()} />
+    );
+
+    expect(
+      screen.queryByText((_, element) => element?.textContent === initialFoldWait)
+    ).not.toBeInTheDocument();
+  });
+
   it("primary always shows 'הבא' (folds are optional)", () => {
     const stage = getStage(4)!;
     render(

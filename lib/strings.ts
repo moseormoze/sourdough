@@ -155,6 +155,11 @@ export const strings = {
     bulkDecisionRule:
       "מתלבטים? סיימו מוקדם. תת-תסיסה קלה מתקנת את עצמה בהתפחה הקרה — תסיסת-יתר לא.",
     bulkCompareTrigger: "לא בטוחים? השוו: חסר · מוכן · יתר",
+    bulkFirstFoldWait: {
+      before: "לפני הקיפול הראשון: השאירו את הבצק מכוסה והמתינו",
+      duration: "15–20",
+      after: "דקות. זמן הבאלק כבר נספר מהרגע שהשאור נכנס.",
+    },
     // Vertical media: a card in the flow, the player inside a sheet (feature 31, T2)
     stageVideo: {
       watchOnYouTube: "פתחו ב-YouTube",

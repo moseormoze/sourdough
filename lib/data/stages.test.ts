@@ -196,6 +196,17 @@ describe("stage 2 — Autolysis content-layers pilot main path", () => {
 describe("stage 4 — bulk fermentation copy", () => {
   const stage = () => getStage(4)!;
 
+  it("bridges final mix to a covered 15–20 minute rest before the first fold", () => {
+    expect(getStage(3)!.transition).toBe(
+      "כסו את הקערה ועברו לתסיסה הראשונית (״באלק״). אל תקפלו מיד — המתינו 15–20 דקות לפני הקיפול הראשון."
+    );
+
+    const firstFoldStep = stage().todo!.steps.find((step) =>
+      step.includes("לפני הקיפול הראשון")
+    );
+    expect(firstFoldStep).toContain("15–20 דקות");
+  });
+
   it("introduces the professional term באלק and anchors bulk to levain-in", () => {
     expect(stage().briefing.blurb).toContain("באלק");
     expect(stage().briefing.blurb).toContain("מהרגע שהשאור נכנס");

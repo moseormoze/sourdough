@@ -72,6 +72,19 @@ describe("ChecklistReference", () => {
     expect(screen.queryAllByRole("button")).toHaveLength(0);
     expect(screen.queryAllByRole("link")).toHaveLength(0);
   });
+
+  it("isolates a numeric range inside the transition for RTL", () => {
+    render(
+      <ChecklistReference
+        items={["הקערה מכוסה"]}
+        transition="המתינו 15–20 דקות לפני הקיפול הראשון"
+      />
+    );
+
+    const range = screen.getByText("15–20");
+    expect(range).toHaveAttribute("dir", "ltr");
+    expect(range.className).toContain("num");
+  });
 });
 
 describe("ChecklistReference — decision rule (feature 31)", () => {
