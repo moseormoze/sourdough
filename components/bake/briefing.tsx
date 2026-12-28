@@ -6,9 +6,16 @@ export interface BriefingProps {
   briefing: StageBriefing;
   disclosure?: string;
   variant?: "default" | "pilot";
+  /** Off when the screen title above already says the same words. */
+  showHeading?: boolean;
 }
 
-export function Briefing({ briefing, disclosure, variant = "default" }: BriefingProps) {
+export function Briefing({
+  briefing,
+  disclosure,
+  variant = "default",
+  showHeading = true,
+}: BriefingProps) {
   return (
     <section
       aria-label={briefing.heading}
@@ -18,8 +25,8 @@ export function Briefing({ briefing, disclosure, variant = "default" }: Briefing
           : "rounded-2xl bg-gradient-to-br from-accent-bg to-accent-2/30 p-5",
       )}
     >
-      <h2 className="text-heading text-ink">{briefing.heading}</h2>
-      <p className="mt-2 text-body-lg text-ink">{briefing.blurb}</p>
+      {showHeading && <h2 className="text-heading text-ink">{briefing.heading}</h2>}
+      <p className={cn("text-body-lg text-ink", showHeading && "mt-2")}>{briefing.blurb}</p>
       {briefing.takeaways.length > 0 && (
         <ul role="list" className="mt-3 space-y-1">
           {briefing.takeaways.map((t, i) => (

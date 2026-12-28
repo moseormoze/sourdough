@@ -81,25 +81,22 @@ export function FeedbackSheet({ open, onClose }: FeedbackSheetProps) {
     <BottomSheet open={open} size="full" title={strings.feedback.title} onClose={handleClose}>
       <div className="flex flex-col gap-5 px-5 pb-6 pt-2">
         {/* Type selector */}
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-ink-2">{strings.feedback.typeLabel}</span>
-          <div className="flex flex-wrap gap-2">
-            {FEEDBACK_TYPES.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setType(t)}
-                className={[
-                  "min-h-touch px-3 rounded-full text-sm font-medium border transition-colors duration-fast",
-                  type === t
-                    ? "bg-accent-bg text-accent border-accent"
-                    : "bg-bg-2 text-ink-2 border-line",
-                ].join(" ")}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+        <div role="group" aria-label={strings.feedback.typeLabel} className="flex flex-wrap gap-2">
+          {FEEDBACK_TYPES.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setType(t)}
+              className={[
+                "min-h-touch px-3 rounded-full text-sm font-medium border transition-colors duration-fast",
+                type === t
+                  ? "bg-accent-bg text-accent border-accent"
+                  : "bg-bg-2 text-ink-2 border-line",
+              ].join(" ")}
+            >
+              {t}
+            </button>
+          ))}
         </div>
 
         {/* Name (optional) */}
@@ -107,7 +104,7 @@ export function FeedbackSheet({ open, onClose }: FeedbackSheetProps) {
           <label className="text-sm font-medium text-ink-2">{strings.feedback.nameLabel}</label>
           <input
             type="text"
-            placeholder={strings.feedback.namePlaceholder}
+            aria-label={strings.feedback.nameLabel}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full rounded-xl border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:ring-2 focus:ring-accent/40"

@@ -13,10 +13,9 @@ describe("RescueSheet", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("renders the intro and all three verdicts for stage 5", () => {
+  it("renders all three verdicts for stage 5", () => {
     render(<RescueSheet stageN={5} isOpen={true} onClose={() => {}} />);
     const rescue = getRescue(5)!;
-    expect(screen.getByText(rescue.intro)).toBeInTheDocument();
     for (const v of rescue.verdicts) {
       expect(screen.getByText(v.title)).toBeInTheDocument();
     }

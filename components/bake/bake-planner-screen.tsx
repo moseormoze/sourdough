@@ -285,7 +285,6 @@ export function BakePlannerScreen({
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-tiny text-ink-3 mb-0.5">{s.headerTitle}</p>
             <p className="text-body-lg text-ink font-semibold leading-snug truncate">
               {recipe.name}
             </p>
@@ -438,10 +437,7 @@ export function BakePlannerScreen({
         <section data-surface="glass" className={glassCard}>
           {isValid ? (
             <>
-              <div className="mb-4">
-                <h2 className="text-heading text-ink">{s.timelineTitle}</h2>
-                <p className="text-body-sm text-ink-3 mt-0.5">{s.timelineSubtitle}</p>
-              </div>
+              <h2 className="text-heading text-ink mb-4">{s.timelineTitle}</h2>
               <BakeTimeline
                 steps={steps}
                 now={now}
@@ -452,11 +448,6 @@ export function BakePlannerScreen({
                   onChange: handleRetardChange,
                 }}
               />
-              {direction === "start" && (
-                <p className="text-body-sm text-accent font-medium mt-4" data-testid="ready-result">
-                  {s.readyResultLabel(effectiveLabel)}
-                </p>
-              )}
               {pushedLater && (
                 <p className="text-body-sm text-warn mt-4" role="status">
                   {s.retardOverflowNote(effectiveLabel)}

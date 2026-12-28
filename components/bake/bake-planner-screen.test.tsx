@@ -43,9 +43,8 @@ describe("BakePlannerScreen — manual-first", () => {
   // Framing
   // ---------------------------------------------------------------------------
 
-  it("renders the title and recipe name", () => {
+  it("renders the recipe name", () => {
     renderScreen();
-    expect(screen.getByText(s.headerTitle)).toBeInTheDocument();
     expect(screen.getByText(baseRecipe.name)).toBeInTheDocument();
   });
 
@@ -196,14 +195,14 @@ describe("BakePlannerScreen — manual-first", () => {
   // Direction toggle + timeline sheet
   // ---------------------------------------------------------------------------
 
-  it("switching to 'מתי להתחיל' shows the start question + ready result", async () => {
+  it("switching to 'מתי להתחיל' shows the start question + when the bread is ready", async () => {
     renderScreen();
     const startBtn = screen.getByRole("radio", { name: s.directionStart });
     fireEvent.pointerDown(startBtn);
     fireEvent.pointerUp(startBtn);
     await waitFor(() => {
       expect(screen.getByText(s.readyQuestionStart)).toBeInTheDocument();
-      expect(screen.getByTestId("ready-result")).toBeInTheDocument();
+      expect(screen.getByTestId("timeline-step-ready")).toBeInTheDocument();
     });
   });
 

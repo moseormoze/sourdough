@@ -192,7 +192,7 @@ Collapsed by default. Click → chevron rotates, surface tints. Two tones: `acce
 
 ### `<Briefing>`
 
-Peach-gradient card at the top of every stage. Heading + blurb + 2–3 takeaway bullets.
+Peach-gradient card at the top of every stage. Heading + blurb + up to 3 takeaway bullets, only for facts the steps below don't already give.
 
 ```tsx
 <Briefing
