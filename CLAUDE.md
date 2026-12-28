@@ -181,6 +181,8 @@ Project skills exist under `.claude/skills/`:
 - `rtl-check` — scans for non-logical spacing (`ml-`/`mr-`/`left-`/`right-`), hard-coded English in JSX, missing icon mirroring, and missing `dir="rtl"`
 - `checkpoint` — syncs the live handoff to the canonical GitHub Issue and verifies
   cross-computer safety before `/clear` or session end
+- `deslop-ui` — apply before showing any new or changed screen. Baking instructions, safety,
+  errors, units and accessible names stay even so, and this project's own rules win over the skill
 
 ## Code Standards
 

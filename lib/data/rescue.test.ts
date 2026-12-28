@@ -18,7 +18,6 @@ describe("rescue content (feature 20)", () => {
   it("every stage carries three verdicts in ok/under/over order with content", () => {
     for (const n of [4, 5, 6, 7]) {
       const r = getRescue(n)!;
-      expect(r.intro.length).toBeGreaterThan(0);
       expect(r.verdicts.map((v) => v.id)).toEqual(["ok", "under", "over"]);
       for (const v of r.verdicts) {
         expect(v.title.length, `stage ${n}/${v.id} title`).toBeGreaterThan(0);

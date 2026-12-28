@@ -8,7 +8,6 @@ export interface RescueVerdict {
 }
 
 export interface StageRescue {
-  intro: string;
   verdicts: readonly [RescueVerdict, RescueVerdict, RescueVerdict];
 }
 
@@ -17,8 +16,6 @@ export interface StageRescue {
  * shaping, double-floured banneton, and a shortened retard). */
 const RESCUE: Partial<Record<number, StageRescue>> = {
   4: {
-    intro:
-      "התסיסה הראשונית היא השלב שבו הכי קל לאבד ביטחון. מצאו את התיאור שהכי דומה לבצק שלכם:",
     verdicts: [
       {
         id: "ok",
@@ -65,7 +62,6 @@ const RESCUE: Partial<Record<number, StageRescue>> = {
     ],
   },
   5: {
-    intro: "הכדור לא מתנהג כמו בסרטון? כך מבחינים בין רפיון תקין לבעיה:",
     verdicts: [
       {
         id: "ok",
@@ -107,7 +103,6 @@ const RESCUE: Partial<Record<number, StageRescue>> = {
     ],
   },
   6: {
-    intro: "העיצוב הסופי לא הולך? מצאו את המצב שלכם:",
     verdicts: [
       {
         id: "ok",
@@ -145,7 +140,6 @@ const RESCUE: Partial<Record<number, StageRescue>> = {
     ],
   },
   7: {
-    intro: "מציצים לסלסלה ולא בטוחים? כך קוראים בצק קר:",
     verdicts: [
       {
         id: "ok",

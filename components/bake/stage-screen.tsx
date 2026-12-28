@@ -239,7 +239,12 @@ export function StageScreen({ stage, activeBake, api }: StageScreenProps) {
         {warning && <SafetyWarning>{warning}</SafetyWarning>}
         {!isAutolysePilot && (
           <div data-surface="glass" className={glassCard}>
-            <Briefing briefing={briefing} disclosure={disclosure} variant="pilot" />
+            <Briefing
+              briefing={briefing}
+              disclosure={disclosure}
+              variant="pilot"
+              showHeading={stage.type !== "done"}
+            />
           </div>
         )}
         {stage.type === "bulk" && stage.tempSensitiveBaseSecs != null && (

@@ -314,7 +314,7 @@ export const strings = {
     saveButton: "שמור",
     cancelButton: "ביטול",
     inclusionsTitle: "תוספות (אופציונלי)",
-    inclusionsAdd: "+ הוסף תוספת",
+    inclusionsAdd: "הוסף תוספת",
     inclusionName: "שם",
     inclusionNamePlaceholder: "זיתים שחורים",
     inclusionAmount: "כמות",
@@ -374,7 +374,6 @@ export const strings = {
     peakImageAlt: "שלושה מצבי סטארטר: שטוח לפני השיא, מבעבע בשיא, קרוס אחרי השיא",
   },
   bakeScheduler: {
-    headerTitle: "תכנון הבייק",
     planningTitle: "תכננו את הבייק",
     planningSubtitle: "הגדירו את התנאים והזמנים שמתאימים לכם",
     backToChooser: "חזרה",
@@ -409,7 +408,6 @@ export const strings = {
     exactTimeLabel: "בחירת שעה מדויקת",
     pastHint: "אפשר לבחור גם שעה שכבר עברה — אם התחלתם קודם",
     contextLineStart: (hours: number) => `הלחם יהיה מוכן בעוד כ-${hours} שעות`,
-    readyResultLabel: (label: string) => `הלחם מוכן ב: ${label}`,
     contextLine: (hours: number) => `הבייק ייקח כ-${hours} שעות`,
     // Inline retard editing on the timeline
     retardSliderLabel: "אורך ההתפחה במקרר",
@@ -417,8 +415,7 @@ export const strings = {
       `כדי להספיק התפחה כזו, הלחם ייצא ב-${label}`,
     // Timeline
     timelineTitle: "ציר הזמן של הבייק",
-    timelineSubtitle: "מתי להתחיל כל שלב",
-    timelineEstimateNote: "⏱ זמנים משוערים — עשויים להשתנות לפי הטמפרטורה והסטארטר",
+    timelineEstimateNote: "זמנים משוערים — עשויים להשתנות לפי הטמפרטורה והסטארטר",
     coolingTip: "מומלץ לצנן כ-שעה לפני חיתוך — חיתוך חם הורס את הפירור",
     // Per-step copy (key matches BakeStepKey). desc may be omitted when computed from duration.
     timelineSteps: {
@@ -507,7 +504,6 @@ export const strings = {
     typeQuestion: "שאלה",
     typeOther: "אחר",
     nameLabel: "שם (אופציונלי)",
-    namePlaceholder: "השם שלך",
     descriptionLabel: "תיאור",
     descriptionPlaceholder: "תאר את הבעיה או ההצעה…",
     addImage: "הוסף תמונה",

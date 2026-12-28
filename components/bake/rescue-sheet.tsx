@@ -34,8 +34,7 @@ export function RescueSheet({ stageN, isOpen, onClose }: RescueSheetProps) {
       title={strings.bake.rescueSheetTitle}
       onClose={onClose}
     >
-      <p className="text-body text-ink-2 leading-relaxed">{rescue.intro}</p>
-      <div className="mt-4 flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
         {rescue.verdicts.map((verdict) => {
           const styles = VERDICT_STYLES[verdict.id];
           return (

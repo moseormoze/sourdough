@@ -35,16 +35,14 @@ describe("STAGES data", () => {
     expect(getStage(12)?.type).toBe("done");
   });
 
-  it("every stage has a Hebrew briefing; only the Autolysis pilot omits takeaways", () => {
+  it("every stage has a Hebrew briefing; takeaways appear only where they add to the steps", () => {
     for (const s of STAGES) {
       expect(s.briefing.heading.length).toBeGreaterThan(0);
       expect(s.briefing.blurb.length).toBeGreaterThan(0);
-      if (s.n === 2) {
-        expect(s.briefing.takeaways).toEqual([]);
-      } else {
-        expect(s.briefing.takeaways.length).toBeGreaterThan(0);
-      }
     }
+    expect(STAGES.filter((s) => s.briefing.takeaways.length > 0).map((s) => s.n)).toEqual([
+      1, 3, 4, 5,
+    ]);
   });
 
   it("check-type stages have todo + checks", () => {

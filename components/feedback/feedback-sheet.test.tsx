@@ -92,7 +92,7 @@ describe("FeedbackSheet", () => {
   // Hebrew placeholders rendered against the left edge inside an RTL sheet.
   it("lets the name and description fields inherit the page RTL so placeholders start on the right", () => {
     renderSheet();
-    expect(screen.getByPlaceholderText(strings.feedback.namePlaceholder)).not.toHaveAttribute("dir");
+    expect(screen.getByLabelText(strings.feedback.nameLabel)).not.toHaveAttribute("dir");
     expect(
       screen.getByPlaceholderText(strings.feedback.descriptionPlaceholder)
     ).not.toHaveAttribute("dir");

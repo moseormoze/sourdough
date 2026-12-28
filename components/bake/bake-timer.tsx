@@ -183,29 +183,17 @@ export function BakeTimer({
             data-surface="glass"
             className={cn("overflow-hidden p-5", AMBIENT_GLASS)}
           >
-            <div className="flex items-start gap-3">
-              <span
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-2xl bg-ink/[0.04] text-ink"
-                aria-hidden
-              >
-                <Timer size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="text-tiny font-medium text-ink-2" dir="rtl">
-                  {timerState}
-                </h3>
-                {idleHint && (
-                  <p className="mt-1 text-small leading-relaxed text-ink-2">
-                    {idleHint}
-                  </p>
-                )}
-              </div>
-            </div>
+            <h3 className="sr-only">{timerState}</h3>
+            {idleHint && (
+              <p className="mb-4 text-small leading-relaxed text-ink-2">
+                {idleHint}
+              </p>
+            )}
             <Button
               variant="inset"
               size="sm"
               onClick={openSetup}
-              className="mt-4 w-full"
+              className="w-full"
               iconStart={<Timer size={17} />}
             >
               {strings.bake.bakeTimer.start}
